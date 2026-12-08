@@ -106,7 +106,7 @@ export function HeroSection() {
                 <button
                   type="button"
                   onClick={() => scrollToSection("#story")}
-                  aria-label="Scroll to Our Story"
+                  aria-label="Begin journey — scroll to Our Story"
                   className="inline-flex items-center gap-1.5 text-[#F7F6F2]/80 transition-colors hover:text-[#C6F36B]"
                 >
                   <span>Begin journey</span>

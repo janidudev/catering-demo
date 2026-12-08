@@ -63,19 +63,19 @@ export function CinematicHeroEngine({
         setVideoSrc(
           slowNet
             ? "/assets/videos/opt/hero-desktop-low.v1.mp4"
-            : "/assets/videos/opt/hero-desktop.v1.mp4"
+            : "/assets/videos/opt/hero-desktop.v2.mp4"
         );
       } else {
         setVideoSrc(
           slowNet
             ? "/assets/videos/opt/hero-mobile-low.v1.mp4"
-            : "/assets/videos/opt/hero-mobile.v1.mp4"
+            : "/assets/videos/opt/hero-mobile.v2.mp4"
         );
       }
     };
 
-    // Defer video attachment slightly past initial paint so Priority 0 poster wins the network pipe
-    const idleId = window.setTimeout(selectSource, 60);
+    // Attach device-matched video source immediately on mount (poster is already preloaded in <head>)
+    selectSource();
 
     // Only react to true breakpoint crossings (desktop <-> mobile orientation), not minor resizes
     const onMqChange = () => {
@@ -85,7 +85,6 @@ export function CinematicHeroEngine({
     mqDesktop.addEventListener("change", onMqChange);
 
     return () => {
-      window.clearTimeout(idleId);
       mqDesktop.removeEventListener("change", onMqChange);
     };
   }, []);
@@ -124,7 +123,17 @@ export function CinematicHeroEngine({
         return;
       }
 
-      const clamped = Math.max(0, Math.min(videoEl.duration - 0.02, desiredTime));
+      let clamped = Math.max(0, Math.min(videoEl.duration - 0.02, desiredTime));
+
+      // Guard against cold-network HTTP 206 stalls: if the video is still buffering,
+      // clamp seeks to the furthest buffered timestamp until more bytes arrive.
+      if (videoEl.readyState < 4 && videoEl.buffered.length > 0) {
+        const maxBuffered = videoEl.buffered.end(videoEl.buffered.length - 1);
+        if (clamped > maxBuffered) {
+          clamped = Math.max(0, maxBuffered - 0.04);
+        }
+      }
+
       if (Math.abs(clamped - lastAppliedTime) < 0.015) return;
 
       isSeeking = true;
@@ -166,8 +175,16 @@ export function CinematicHeroEngine({
 
     document.addEventListener("visibilitychange", onVisibilityChange);
 
+    const onBufferedMore = () => {
+      if (!document.hidden && videoEl && !isSeeking && Math.abs(desiredTime - lastAppliedTime) >= 0.02) {
+        scheduleSeek();
+      }
+    };
+
     if (videoEl) {
       videoEl.addEventListener("seeked", onSeeked);
+      videoEl.addEventListener("progress", onBufferedMore);
+      videoEl.addEventListener("canplaythrough", onBufferedMore);
       // Use requestVideoFrameCallback where supported to release seek lock on actual paint
       const rVfc = (
         videoEl as HTMLVideoElement & {
@@ -227,7 +244,11 @@ export function CinematicHeroEngine({
       emitImmersion(false);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
-      if (videoEl) videoEl.removeEventListener("seeked", onSeeked);
+      if (videoEl) {
+        videoEl.removeEventListener("seeked", onSeeked);
+        videoEl.removeEventListener("progress", onBufferedMore);
+        videoEl.removeEventListener("canplaythrough", onBufferedMore);
+      }
       ctx.revert();
     };
   }, [triggerRef, overlayRef, vignetteRef, videoSrc]);

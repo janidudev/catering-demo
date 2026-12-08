@@ -17,9 +17,9 @@ const REQUIRED_POSTERS = [
 ];
 
 const REQUIRED_OPT_VIDEOS = [
-  "/assets/videos/opt/hero-desktop.v1.mp4",
+  "/assets/videos/opt/hero-desktop.v2.mp4",
   "/assets/videos/opt/hero-desktop-low.v1.mp4",
-  "/assets/videos/opt/hero-mobile.v1.mp4",
+  "/assets/videos/opt/hero-mobile.v2.mp4",
   "/assets/videos/opt/hero-mobile-low.v1.mp4",
   "/assets/videos/opt/preparation-desktop.v1.mp4",
   "/assets/videos/opt/preparation-mobile.v1.mp4",

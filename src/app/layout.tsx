@@ -63,6 +63,26 @@ export default function RootLayout({
       lang="en-GB"
       className={`${spaceGrotesk.variable} ${manrope.variable}`}
     >
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/assets/images/hero/hero-desktop-poster-1600.webp"
+          imageSrcSet="/assets/images/hero/hero-desktop-poster-1280.webp 1280w, /assets/images/hero/hero-desktop-poster-1600.webp 1600w, /assets/images/hero/hero-desktop-poster-1920.webp 1920w"
+          imageSizes="100vw"
+          media="(min-width: 768px)"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/assets/images/hero/hero-mobile-poster-720.webp"
+          imageSrcSet="/assets/images/hero/hero-mobile-poster-480.webp 480w, /assets/images/hero/hero-mobile-poster-720.webp 720w, /assets/images/hero/hero-mobile-poster-1080.webp 1080w"
+          imageSizes="100vw"
+          media="(max-width: 767px)"
+          fetchPriority="high"
+        />
+      </head>
       <body className="min-h-screen bg-[#101110] font-body text-[#F7F6F2] antialiased selection:bg-[#C6F36B] selection:text-[#101110]">
         <EnquiryProvider>
           <Navbar />

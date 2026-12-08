@@ -19,3 +19,9 @@ next-env.d.ts
 .DS_Store
 Thumbs.db
 *.log
+
+# Local performance audit binary recordings & screenshots
+performance-audit/**/*.mp4
+performance-audit/**/*.png
+performance-audit/**/*.json
+

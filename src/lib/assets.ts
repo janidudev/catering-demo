@@ -8,10 +8,10 @@ const ASSET_MAP = new Map<string, AssetManifestEntry>(
 );
 
 const OPT_VIDEO_MAP: Record<string, string> = {
-  "/assets/videos/hero-desktop.mp4": "/assets/videos/opt/hero-desktop.v1.mp4",
-  "/assets/videos/New-Hero-Lg.mp4": "/assets/videos/opt/hero-desktop.v1.mp4",
-  "/assets/videos/hero-mobile.mp4": "/assets/videos/opt/hero-mobile.v1.mp4",
-  "/assets/videos/New-Hero-Sm.mp4": "/assets/videos/opt/hero-mobile.v1.mp4",
+  "/assets/videos/hero-desktop.mp4": "/assets/videos/opt/hero-desktop.v2.mp4",
+  "/assets/videos/New-Hero-Lg.mp4": "/assets/videos/opt/hero-desktop.v2.mp4",
+  "/assets/videos/hero-mobile.mp4": "/assets/videos/opt/hero-mobile.v2.mp4",
+  "/assets/videos/New-Hero-Sm.mp4": "/assets/videos/opt/hero-mobile.v2.mp4",
   "/assets/videos/preparation-desktop.mp4": "/assets/videos/opt/preparation-desktop.v1.mp4",
   "/assets/videos/preparation-mobile.mp4": "/assets/videos/opt/preparation-mobile.v1.mp4",
   "/assets/videos/events-desktop.mp4": "/assets/videos/opt/events-desktop.v1.mp4",

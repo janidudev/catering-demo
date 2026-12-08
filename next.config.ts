@@ -13,16 +13,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        // Versioned, optimised video derivatives — safe for long-lived immutable CDN caching + byte-range streaming
+        // Versioned, optimised video derivatives — safe for long-lived immutable CDN caching
+        // (Vercel Edge emits Accept-Ranges: bytes automatically; avoid duplicate header)
         source: "/assets/videos/opt/:path*",
         headers: [
           {
             key: "Cache-Control",
             value: "public, max-age=31536000, immutable",
-          },
-          {
-            key: "Accept-Ranges",
-            value: "bytes",
           },
         ],
       },

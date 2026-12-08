@@ -130,14 +130,14 @@ function main() {
 
   const jobs = [
     {
-      label: "Hero Desktop (1440w scrubbable)",
+      label: "Hero Desktop (1280w high-keyframe scrubbable v2)",
       sources: ["New-Hero-Lg.mp4", "hero-desktop.mp4"],
-      outName: "hero-desktop.v1.mp4",
-      scaleFilter: "scale=1440:-2:flags=lanczos",
-      crf: 24,
-      gop: 6,
-      maxrate: "3600k",
-      bufsize: "7200k",
+      outName: "hero-desktop.v2.mp4",
+      scaleFilter: "scale=1280:-2:flags=lanczos",
+      crf: 26,
+      gop: 4,
+      maxrate: "2400k",
+      bufsize: "4800k",
     },
     {
       label: "Hero Desktop Low-Data (960w scrubbable)",
@@ -150,14 +150,14 @@ function main() {
       bufsize: "3200k",
     },
     {
-      label: "Hero Mobile (720w scrubbable)",
+      label: "Hero Mobile (640w high-keyframe scrubbable v2)",
       sources: ["New-Hero-Sm.mp4", "hero-mobile.mp4"],
-      outName: "hero-mobile.v1.mp4",
-      scaleFilter: "scale=720:-2:flags=lanczos",
-      crf: 24,
-      gop: 6,
-      maxrate: "2800k",
-      bufsize: "5600k",
+      outName: "hero-mobile.v2.mp4",
+      scaleFilter: "scale=640:-2:flags=lanczos",
+      crf: 26,
+      gop: 4,
+      maxrate: "1800k",
+      bufsize: "3600k",
     },
     {
       label: "Hero Mobile Low-Data (540w scrubbable)",
