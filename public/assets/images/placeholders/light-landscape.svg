@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Ceylon Table editorial landscape placeholder">
+  <rect width="1600" height="900" fill="#F7F6F2" />
+  <rect x="48" y="48" width="1504" height="804" fill="none" stroke="#E4E2DA" stroke-width="1.5" />
+  <circle cx="800" cy="420" r="156" fill="#EFECE4" stroke="#B9B9AF" stroke-width="1.5" />
+  <circle cx="800" cy="420" r="6" fill="#101110" />
+  <text x="800" y="646" text-anchor="middle" fill="#101110" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" letter-spacing="6">CEYLON TABLE</text>
+  <text x="800" y="680" text-anchor="middle" fill="#6D6E68" font-family="system-ui, -apple-system, sans-serif" font-size="13" letter-spacing="3">EDITORIAL LANDSCAPE · 16:9</text>
+</svg>

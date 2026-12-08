@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "slug": "ceylon-table",
+    "seoTitle": "Ceylon Table | Authentic Home-Cooked Sri Lankan Food Delivery & Catering",
+    "seoDescription": "Freshly home-cooked Sri Lankan food delivery and bespoke event catering — from banana-leaf lamprais and fragrant yellow rice feasts to crisp handcrafted short eats platters.",
+    "noindex": false
+  },
+  "brand": {
+    "name": "Ceylon Table",
+    "wordmark": "ceylon table.",
+    "shortMonogram": "ct.",
+    "tagline": "Authentic home-cooked Sri Lankan food, delivered warm for everyday tables and modern celebrations.",
+    "industry": "Home-Cooked Sri Lankan Food Delivery & Catering",
+    "city": "England",
+    "market": "England, United Kingdom",
+    "instagramHandle": "@ceylontable.uk",
+    "instagramUrl": "",
+    "studioCredit": "Designed and developed by JaniduDev Studio.",
+    "isPortfolioConcept": false
+  },
+  "theme": {
+    "bgPrimary": "#101110",
+    "bgSurface": "#F7F6F2",
+    "bgGraphite": "#232623",
+    "textInk": "#101110",
+    "textPorcelain": "#F7F6F2",
+    "textMuted": "#B9B9AF",
+    "accent": "#C6F36B",
+    "accentContrast": "#101110",
+    "fontDisplay": "Space Grotesk",
+    "fontBody": "Manrope"
+  },
+  "cta": {
+    "primaryLabel": "Get a Quote",
+    "primaryHref": "#contact",
+    "secondaryLabel": "Explore Menus",
+    "secondaryHref": "#menus"
+  },
+  "hero": {
+    "eyebrow": "Home-Cooked Sri Lankan Food Delivery & Catering",
+    "headline": "Home-cooked Sri Lankan flavours, delivered warm to your table.",
+    "subheadline": "Small-batch banana-leaf lamprais, fragrant yellow rice feasts, slow-simmered curries, and crisp short eats platters — cooked fresh to order and delivered to your home or event.",
+    "mediaType": "video",
+    "videoPath": "/assets/videos/opt/hero-desktop.v1.mp4",
+    "mobileVideoPath": "/assets/videos/opt/hero-mobile.v1.mp4",
+    "posterPath": "/assets/images/hero/hero-desktop-poster.webp",
+    "mobilePosterPath": "/assets/images/hero/hero-mobile-poster.webp"
+  },
+  "services": [
+    {
+      "id": "wedding-catering",
+      "title": "Wedding Catering",
+      "summary": "Bespoke multi-course Sri Lankan wedding menus, traditional yellow rice spreads, and attentive buffet presentation tailored to your venue and guest list.",
+      "imagePath": "/assets/images/catering/wedding-catering.png",
+      "span": "wide"
+    },
+    {
+      "id": "short-eats-platters",
+      "title": "Short Eats & Party Platters",
+      "summary": "Freshly prepared fish rolls, cutlets, malu paan, elavalu roti, patties, and savoury pastries arranged for effortless hosting.",
+      "imagePath": "/assets/images/food/short-eats/whole/fish-rolls-whole.png",
+      "span": "wide"
+    },
+    {
+      "id": "birthday-celebrations",
+      "title": "Birthday & Milestone Celebrations",
+      "summary": "Generous family-style feasts, kottu stations, and festive sweet tables designed for joyful gatherings at home or hired venues.",
+      "imagePath": "/assets/images/food/rice/yellow-rice.png",
+      "span": "standard"
+    },
+    {
+      "id": "private-gatherings",
+      "title": "Private Family Gatherings",
+      "summary": "Warm, comforting traditional rice and curry spreads, lamprais parcels, and Sri Lankan desserts for intimate home occasions.",
+      "imagePath": "/assets/images/food/lamprais/lamprais-open.png",
+      "span": "standard"
+    },
+    {
+      "id": "corporate-hospitality",
+      "title": "Corporate Hospitality",
+      "summary": "Refined Sri Lankan lunch buffets, individually wrapped lamprais, and curated savoury platters for office launches and client meetings.",
+      "imagePath": "/assets/images/events/events-desktop.png",
+      "span": "standard"
+    },
+    {
+      "id": "community-events",
+      "title": "Cultural & Community Events",
+      "summary": "Authentic Avurudu, cultural, and community catering rooted in Sri Lankan culinary heritage and generous hospitality.",
+      "imagePath": "/assets/images/story/traditional-meal.png",
+      "span": "standard"
+    }
+  ],
+  "gallery": [
+    {
+      "id": "gal-01",
+      "title": "Traditional Sri Lankan Rice & Curry Spread",
+      "category": "Feasts",
+      "location": "England, UK",
+      "imagePath": "/assets/images/hero/hero-desktop.webp",
+      "alt": "Overhead spread of authentic Sri Lankan yellow rice, chicken curry, dhal, and sambols on dark stoneware."
+    },
+    {
+      "id": "gal-02",
+      "title": "Banana-Leaf Baked Lamprais",
+      "category": "Specialities",
+      "location": "England, UK",
+      "imagePath": "/assets/images/food/lamprais/lamprais-open.png",
+      "alt": "Opened banana-leaf lamprais parcel showing stock-cooked rice, frikkadel, brinjal moju, and seeni sambol."
+    },
+    {
+      "id": "gal-03",
+      "title": "Fragrant Yellow Rice Celebration Platter",
+      "category": "Rice Collection",
+      "location": "England, UK",
+      "imagePath": "/assets/images/food/rice/yellow-rice.png",
+      "alt": "Turmeric-infused Sri Lankan yellow rice garnished with golden cashews, raisins, and crispy fried onions."
+    },
+    {
+      "id": "gal-04",
+      "title": "Slow-Simmered Sri Lankan Chicken Curry",
+      "category": "Curries",
+      "location": "England, UK",
+      "imagePath": "/assets/images/food/curries/sri-lankan-chicken-curry.png",
+      "alt": "Rich roasted-spice Sri Lankan chicken curry garnished with fresh curry leaves."
+    },
+    {
+      "id": "gal-05",
+      "title": "Hand-Rolled Crisp Fish Rolls",
+      "category": "Short Eats",
+      "location": "England, UK",
+      "imagePath": "/assets/images/food/short-eats/whole/fish-rolls-whole.png",
+      "alt": "Golden breadcrumb-coated Sri Lankan fish rolls arranged on a studio stoneware plate."
+    },
+    {
+      "id": "gal-06",
+      "title": "Fish Roll Cross-Section",
+      "category": "Short Eats",
+      "location": "England, UK",
+      "imagePath": "/assets/images/food/short-eats/cut-open/fish-rolls-cut.png",
+      "alt": "Cut-open Sri Lankan fish roll revealing spiced mackerel and potato filling inside a thin crepe."
+    },
+    {
+      "id": "gal-07",
+      "title": "Soft Baked Malu Paan",
+      "category": "Short Eats",
+      "location": "England, UK",
+      "imagePath": "/assets/images/food/short-eats/whole/malu-paan-whole.png",
+      "alt": "Triangular golden-glazed Sri Lankan fish buns (malu paan) freshly baked."
+    },
+    {
+      "id": "gal-08",
+      "title": "Freshly Ground Pol Sambol",
+      "category": "Accompaniments",
+      "location": "England, UK",
+      "imagePath": "/assets/images/food/accompaniments/pol-sambol.png",
+      "alt": "Vibrant freshly grated coconut sambol tossed with red onion, chilli, and lime."
+    },
+    {
+      "id": "gal-09",
+      "title": "Sizzling Chicken Kottu Roti",
+      "category": "Street Food",
+      "location": "England, UK",
+      "imagePath": "/assets/images/food/traditional-favourites/chicken-kottu.png",
+      "alt": "Chopped godamba roti stir-fried with spiced chicken, vegetables, egg, and aromatic curry gravy."
+    },
+    {
+      "id": "gal-10",
+      "title": "Crisp Lacy Egg Hoppers",
+      "category": "Street Food",
+      "location": "England, UK",
+      "imagePath": "/assets/images/food/traditional-favourites/egg-hoppers.png",
+      "alt": "Bowl-shaped fermented rice flour hopper with lacy crisp edges and a soft-set egg centre."
+    },
+    {
+      "id": "gal-11",
+      "title": "Traditional Spiced Watalappan",
+      "category": "Desserts",
+      "location": "England, UK",
+      "imagePath": "/assets/images/food/desserts/watalappan.png",
+      "alt": "Velvety kithul jaggery and coconut custard topped with roasted cashews."
+    },
+    {
+      "id": "gal-12",
+      "title": "Contemporary English Wedding Buffet",
+      "category": "Events",
+      "location": "England, UK",
+      "imagePath": "/assets/images/catering/wedding-catering.png",
+      "alt": "Modern Sri Lankan wedding catering table set inside a contemporary English venue."
+    },
+    {
+      "id": "gal-13",
+      "title": "Whole Ceylon Spices & Aromatics",
+      "category": "Craft",
+      "location": "England, UK",
+      "imagePath": "/assets/images/story/fresh-spices.png",
+      "alt": "Fresh curry leaves, Ceylon cinnamon quills, pandan leaves, turmeric, and coconut on a dark studio surface."
+    },
+    {
+      "id": "gal-14",
+      "title": "Contemporary Event Dining",
+      "category": "Events",
+      "location": "England, UK",
+      "imagePath": "/assets/images/events/events-desktop.png",
+      "alt": "Refined English dining hall prepared for a Sri Lankan celebratory dinner."
+    }
+  ],
+  "about": {
+    "headline": "Rooted in Ceylon heritage. Composed for English tables.",
+    "body": "Ceylon Table celebrates the depth and warmth of Sri Lankan cooking — roasted whole spices, slow-braised curries, freshly scraped coconut sambols, and crisp short eats prepared from scratch. Whether hosting an intimate family dinner or a contemporary wedding in England, every menu is thoughtfully balanced for both Sri Lankan guests and newcomers alike.",
+    "highlights": [
+      "Prepared with authentic Ceylon spices, fresh curry leaves, and traditional techniques",
+      "Bespoke menus tailored to guest count, spice preference, and dietary considerations",
+      "Thoughtful presentation designed for modern English homes and event venues"
+    ],
+    "imagePath": "/assets/images/story/hands-preparing.png"
+  },
+  "contact": {
+    "headline": "Plan your Sri Lankan menu with us.",
+    "note": "Share your preferred date, guest count, and favourite dishes to receive a tailored home-cooked food delivery or catering quotation.",
+    "address": "Freshly home-cooked to order · Delivery & event catering",
+    "hours": "Orders & enquiries welcomed daily · Advance booking recommended",
+    "whatsappNumber": "",
+    "whatsappDemoLabel": "Send WhatsApp Enquiry",
+    "enquiryEmailPlaceholder": "hello@ceylontable.co.uk",
+    "serviceAreas": [
+      "Greater London",
+      "Surrey & Kent",
+      "Berkshire & Buckinghamshire",
+      "Hertfordshire & Essex",
+      "West Midlands & Oxfordshire",
+      "Selected England Venues by Arrangement"
+    ],
+    "allergenNotice": "Please tell us about any food allergies or dietary requirements. Ingredients, preparation methods and cross-contact risks must be confirmed with the catering provider before an order is accepted.",
+    "policyNotes": [
+      "Every dish is home-cooked fresh to order in small batches using authentic roasted Ceylon spices.",
+      "Menu availability, delivery radius, and custom dietary arrangements are confirmed directly with our kitchen team.",
+      "Every quotation is tailored transparently around your guest count, dishes, and delivery preferences."
+    ]
+  }
+}

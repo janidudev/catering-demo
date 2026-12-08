@@ -1,0 +1,38 @@
+{
+  "name": "ceylon-table-template",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "assets:check": "node scripts/assets-check.mjs",
+    "assets:optimize": "node scripts/optimize-media.mjs",
+    "media:posters": "node scripts/extract-hero-posters.mjs",
+    "media:images": "node scripts/optimise-images.mjs",
+    "media:videos": "node scripts/optimise-videos.mjs",
+    "media:frames": "node scripts/generate-frame-sequences.mjs",
+    "media:validate": "node scripts/validate-assets.mjs",
+    "media:optimise": "npm run media:posters && npm run media:images && npm run media:videos && npm run media:validate"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "lucide-react": "^1.88.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^16.5.1",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}

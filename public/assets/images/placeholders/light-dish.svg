@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Ceylon Table short eats studio placeholder">
+  <rect width="1200" height="900" fill="#F7F6F2" />
+  <rect x="36" y="36" width="1128" height="828" fill="none" stroke="#E4E2DA" stroke-width="1.5" />
+  <ellipse cx="600" cy="465" rx="230" ry="74" fill="#ECEAE2" />
+  <ellipse cx="600" cy="442" rx="180" ry="52" fill="none" stroke="#B9B9AF" stroke-width="1.5" stroke-dasharray="5 6" />
+  <circle cx="600" cy="442" r="6" fill="#101110" />
+  <circle cx="620" cy="442" r="4" fill="#C6F36B" />
+  <text x="600" y="640" text-anchor="middle" fill="#101110" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="500" letter-spacing="5">CEYLON TABLE</text>
+  <text x="600" y="674" text-anchor="middle" fill="#6D6E68" font-family="system-ui, -apple-system, sans-serif" font-size="13" letter-spacing="3">STUDIO PRODUCT SHOT · 4:3</text>
+</svg>

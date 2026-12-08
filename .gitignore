@@ -1,0 +1,21 @@
+# Dependencies & Next.js build output
+/node_modules
+/.next
+/out
+/build
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment files
+.env*
+
+# Uncompressed media backups & heavy raw sources (production uses images-opt/*.webp and videos/opt/*.v1.mp4)
+/_originals
+/public/assets/images/**/*.png
+/public/assets/videos/*.mp4
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+*.log

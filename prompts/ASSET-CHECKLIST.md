@@ -1,0 +1,176 @@
+# Ceylon Table — Production Asset Checklist
+
+> Track progress from prompt-ready placeholder to integrated production media. Run `npm run assets:check` after dropping newly generated files into `public/assets/`.
+
+## P1 — Hero, Brand SVGs, Culinary Story & Featured Lamprais (22/22 Integrated)
+
+- [x] **`brand-wordmark-light`** (svg, 4:1) — `/assets/brand/wordmark-light.svg` · Prompt: `prompts/01-brand-identity.md`
+- [x] **`brand-wordmark-dark`** (svg, 4:1) — `/assets/brand/wordmark-dark.svg` · Prompt: `prompts/01-brand-identity.md`
+- [x] **`brand-monogram`** (svg, 1:1) — `/assets/brand/monogram.svg` · Prompt: `prompts/01-brand-identity.md`
+- [x] **`brand-favicon`** (svg, 1:1) — `/assets/brand/favicon.svg` · Prompt: `prompts/01-brand-identity.md`
+- [x] **`brand-og-preview`** (svg, 1.91:1) — `/assets/brand/og-preview.svg` · Prompt: `prompts/01-brand-identity.md`
+- [x] **`hero-desktop-poster`** (image, 16:9) — `/assets/images/hero/hero-desktop.webp` · Prompt: `prompts/cinematic/01-hero/scene-01-opening.md`
+- [x] **`hero-mobile-poster`** (image, 9:16) — `/assets/images/hero/hero-mobile.webp` · Prompt: `prompts/cinematic/01-hero/scene-01-opening.md`
+- [x] **`hero-scene-01-opening`** (image, 16:9) — `/assets/images/hero/scene-01-opening.png` · Prompt: `prompts/cinematic/01-hero/scene-01-opening.md`
+- [x] **`hero-scene-02-flavour-reveal`** (image, 16:9) — `/assets/images/hero/scene-02-flavour-reveal.png` · Prompt: `prompts/cinematic/01-hero/scene-02-flavour-reveal.md`
+- [x] **`hero-scene-03-overhead-reveal`** (image, 16:9) — `/assets/images/hero/scene-03-overhead-reveal.png` · Prompt: `prompts/cinematic/01-hero/scene-03-overhead-reveal.md`
+- [x] **`hero-scene-04-final-composition`** (image, 16:9) — `/assets/images/hero/scene-04-final-composition.png` · Prompt: `prompts/cinematic/01-hero/scene-04-final-composition.md`
+- [x] **`hero-video-desktop`** (video, 16:9) — `/assets/videos/hero-desktop.mp4` · Prompt: `prompts/cinematic/01-hero/desktop-video.md`
+- [x] **`hero-video-mobile`** (video, 9:16) — `/assets/videos/hero-mobile.mp4` · Prompt: `prompts/cinematic/01-hero/mobile-video.md`
+- [x] **`story-hands-preparing`** (image, 4:5) — `/assets/images/story/hands-preparing.png` · Prompt: `prompts/editorial/culinary-story/hands-preparing.md`
+- [x] **`story-fresh-spices`** (image, 4:5) — `/assets/images/story/fresh-spices.png` · Prompt: `prompts/editorial/culinary-story/fresh-spices.md`
+- [x] **`story-traditional-meal`** (image, 4:5) — `/assets/images/story/traditional-meal.png` · Prompt: `prompts/editorial/culinary-story/traditional-meal.md`
+- [x] **`story-contemporary-prep`** (image, 4:5) — `/assets/images/story/contemporary-prep.png` · Prompt: `prompts/editorial/culinary-story/contemporary-prep.md`
+- [x] **`lamprais-closed`** (image, 1:1) — `/assets/images/food/lamprais/lamprais-closed.png` · Prompt: `prompts/food/featured-lamprais/lamprais-01-closed-parcel.md`
+- [x] **`lamprais-partial`** (image, 1:1) — `/assets/images/food/lamprais/lamprais-partial.png` · Prompt: `prompts/food/featured-lamprais/lamprais-02-partially-opened.md`
+- [x] **`lamprais-open`** (image, 1:1) — `/assets/images/food/lamprais/lamprais-open.png` · Prompt: `prompts/food/featured-lamprais/lamprais-03-fully-opened.md`
+- [x] **`lamprais-ingredients-breakdown`** (image, 1:1) — `/assets/images/food/lamprais/lamprais-ingredients-breakdown.png` · Prompt: `prompts/food/featured-lamprais/lamprais-04-ingredients-breakdown.md`
+- [x] **`lamprais-reveal-video`** (video, 16:9) — `/assets/videos/lamprais-reveal.mp4` · Prompt: `prompts/food/featured-lamprais/lamprais-reveal-video.md`
+
+## P2 — Signature Short Eats (Whole + Cut-Open) & Flavour Journey Hero Dishes (34/34 Integrated)
+
+- [x] **`food-traditional-rice-and-curry`** (image, 1:1) — `/assets/images/food/rice/traditional-rice-and-curry.png` · Prompt: `prompts/food/rice/traditional-rice-and-curry.md`
+- [x] **`food-yellow-rice`** (image, 1:1) — `/assets/images/food/rice/yellow-rice.png` · Prompt: `prompts/food/rice/yellow-rice.md`
+- [x] **`food-lamprais`** (image, 1:1) — `/assets/images/food/rice/lamprais.png` · Prompt: `prompts/food/rice/lamprais.md`
+- [x] **`food-sri-lankan-chicken-curry`** (image, 1:1) — `/assets/images/food/curries/sri-lankan-chicken-curry.png` · Prompt: `prompts/food/curries/sri-lankan-chicken-curry.md`
+- [x] **`food-black-pork-curry`** (image, 1:1) — `/assets/images/food/curries/black-pork-curry.png` · Prompt: `prompts/food/curries/black-pork-curry.md`
+- [x] **`food-devilled-chicken`** (image, 1:1) — `/assets/images/food/devilled-dishes/devilled-chicken.png` · Prompt: `prompts/food/devilled-dishes/devilled-chicken.md`
+- [x] **`food-fish-ambul-thiyal`** (image, 1:1) — `/assets/images/food/devilled-dishes/fish-ambul-thiyal.png` · Prompt: `prompts/food/devilled-dishes/fish-ambul-thiyal.md`
+- [x] **`food-parippu-curry`** (image, 1:1) — `/assets/images/food/accompaniments/parippu-curry.png` · Prompt: `prompts/food/accompaniments/parippu-curry.md`
+- [x] **`food-brinjal-moju`** (image, 1:1) — `/assets/images/food/accompaniments/brinjal-moju.png` · Prompt: `prompts/food/accompaniments/brinjal-moju.md`
+- [x] **`food-pol-sambol`** (image, 1:1) — `/assets/images/food/accompaniments/pol-sambol.png` · Prompt: `prompts/food/accompaniments/pol-sambol.md`
+- [x] **`food-chicken-kottu`** (image, 1:1) — `/assets/images/food/traditional-favourites/chicken-kottu.png` · Prompt: `prompts/food/traditional-favourites/chicken-kottu.md`
+- [x] **`food-egg-hoppers`** (image, 1:1) — `/assets/images/food/traditional-favourites/egg-hoppers.png` · Prompt: `prompts/food/traditional-favourites/egg-hoppers.md`
+- [x] **`food-watalappan`** (image, 1:1) — `/assets/images/food/desserts/watalappan.png` · Prompt: `prompts/food/desserts/watalappan.md`
+- [x] **`food-sri-lankan-love-cake`** (image, 1:1) — `/assets/images/food/desserts/sri-lankan-love-cake.png` · Prompt: `prompts/food/desserts/sri-lankan-love-cake.md`
+- [x] **`short-eat-whole-fish-rolls`** (image, 4:3) — `/assets/images/food/short-eats/whole/fish-rolls-whole.png` · Prompt: `prompts/food/short-eats/whole-products/fish-rolls.md`
+- [x] **`short-eat-whole-chicken-rolls`** (image, 4:3) — `/assets/images/food/short-eats/whole/chicken-rolls-whole.png` · Prompt: `prompts/food/short-eats/whole-products/chicken-rolls.md`
+- [x] **`short-eat-whole-vegetable-rolls`** (image, 4:3) — `/assets/images/food/short-eats/whole/vegetable-rolls-whole.png` · Prompt: `prompts/food/short-eats/whole-products/vegetable-rolls.md`
+- [x] **`short-eat-whole-fish-cutlets`** (image, 4:3) — `/assets/images/food/short-eats/whole/fish-cutlets-whole.png` · Prompt: `prompts/food/short-eats/whole-products/fish-cutlets.md`
+- [x] **`short-eat-whole-chicken-cutlets`** (image, 4:3) — `/assets/images/food/short-eats/whole/chicken-cutlets-whole.png` · Prompt: `prompts/food/short-eats/whole-products/chicken-cutlets.md`
+- [x] **`short-eat-whole-elavalu-roti`** (image, 4:3) — `/assets/images/food/short-eats/whole/elavalu-roti-whole.png` · Prompt: `prompts/food/short-eats/whole-products/elavalu-roti.md`
+- [x] **`short-eat-whole-fish-roti`** (image, 4:3) — `/assets/images/food/short-eats/whole/fish-roti-whole.png` · Prompt: `prompts/food/short-eats/whole-products/fish-roti.md`
+- [x] **`short-eat-whole-malu-paan`** (image, 4:3) — `/assets/images/food/short-eats/whole/malu-paan-whole.png` · Prompt: `prompts/food/short-eats/whole-products/malu-paan.md`
+- [x] **`short-eat-whole-fish-patties`** (image, 4:3) — `/assets/images/food/short-eats/whole/fish-patties-whole.png` · Prompt: `prompts/food/short-eats/whole-products/fish-patties.md`
+- [x] **`short-eat-whole-seeni-sambol-buns`** (image, 4:3) — `/assets/images/food/short-eats/whole/seeni-sambol-buns-whole.png` · Prompt: `prompts/food/short-eats/whole-products/seeni-sambol-buns.md`
+- [x] **`short-eat-cut-fish-rolls`** (image, 4:3) — `/assets/images/food/short-eats/cut-open/fish-rolls-cut.png` · Prompt: `prompts/food/short-eats/cut-open-products/fish-rolls.md`
+- [x] **`short-eat-cut-chicken-rolls`** (image, 4:3) — `/assets/images/food/short-eats/cut-open/chicken-rolls-cut.png` · Prompt: `prompts/food/short-eats/cut-open-products/chicken-rolls.md`
+- [x] **`short-eat-cut-vegetable-rolls`** (image, 4:3) — `/assets/images/food/short-eats/cut-open/vegetable-rolls-cut.png` · Prompt: `prompts/food/short-eats/cut-open-products/vegetable-rolls.md`
+- [x] **`short-eat-cut-fish-cutlets`** (image, 4:3) — `/assets/images/food/short-eats/cut-open/fish-cutlets-cut.png` · Prompt: `prompts/food/short-eats/cut-open-products/fish-cutlets.md`
+- [x] **`short-eat-cut-chicken-cutlets`** (image, 4:3) — `/assets/images/food/short-eats/cut-open/chicken-cutlets-cut.png` · Prompt: `prompts/food/short-eats/cut-open-products/chicken-cutlets.md`
+- [x] **`short-eat-cut-elavalu-roti`** (image, 4:3) — `/assets/images/food/short-eats/cut-open/elavalu-roti-cut.png` · Prompt: `prompts/food/short-eats/cut-open-products/elavalu-roti.md`
+- [x] **`short-eat-cut-fish-roti`** (image, 4:3) — `/assets/images/food/short-eats/cut-open/fish-roti-cut.png` · Prompt: `prompts/food/short-eats/cut-open-products/fish-roti.md`
+- [x] **`short-eat-cut-malu-paan`** (image, 4:3) — `/assets/images/food/short-eats/cut-open/malu-paan-cut.png` · Prompt: `prompts/food/short-eats/cut-open-products/malu-paan.md`
+- [x] **`short-eat-cut-fish-patties`** (image, 4:3) — `/assets/images/food/short-eats/cut-open/fish-patties-cut.png` · Prompt: `prompts/food/short-eats/cut-open-products/fish-patties.md`
+- [x] **`short-eat-cut-seeni-sambol-buns`** (image, 4:3) — `/assets/images/food/short-eats/cut-open/seeni-sambol-buns-cut.png` · Prompt: `prompts/food/short-eats/cut-open-products/seeni-sambol-buns.md`
+
+## P3 — Preparation, Weddings & Events, Catering Bento & Editorial Gallery (36/36 Integrated)
+
+- [x] **`prep-scene-01-ingredients`** (image, 16:9) — `/assets/images/preparation/scene-01-ingredients.png` · Prompt: `prompts/cinematic/02-preparation/scene-01-ingredients.md`
+- [x] **`prep-scene-02-preparation`** (image, 16:9) — `/assets/images/preparation/scene-02-preparation.png` · Prompt: `prompts/cinematic/02-preparation/scene-02-preparation.md`
+- [x] **`prep-scene-03-cooking`** (image, 16:9) — `/assets/images/preparation/scene-03-cooking.png` · Prompt: `prompts/cinematic/02-preparation/scene-03-cooking.md`
+- [x] **`prep-cooking-vessel`** (image, 16:9) — `/assets/images/preparation/cooking-vessel.png` · Prompt: `prompts/cinematic/02-preparation/scene-03-cooking.md`
+- [x] **`prep-scene-04-finished-dish`** (image, 16:9) — `/assets/images/preparation/scene-04-finished-dish.png` · Prompt: `prompts/cinematic/02-preparation/scene-04-finished-dish.md`
+- [x] **`prep-video-desktop`** (video, 16:9) — `/assets/videos/preparation-desktop.mp4` · Prompt: `prompts/cinematic/02-preparation/video.md`
+- [x] **`prep-video-mobile`** (video, 9:16) — `/assets/videos/preparation-mobile.mp4` · Prompt: `prompts/cinematic/02-preparation/video.md`
+- [x] **`events-desktop-poster`** (image, 16:9) — `/assets/images/events/events-desktop.png` · Prompt: `prompts/editorial/wedding-events/events-desktop-poster.md`
+- [x] **`events-mobile-poster`** (image, 9:16) — `/assets/images/events/events-mobile.png` · Prompt: `prompts/editorial/wedding-events/events-mobile-poster.md`
+- [x] **`events-scene-01-table-setting`** (image, 16:9) — `/assets/images/events/scene-01-table-setting.png` · Prompt: `prompts/cinematic/03-events/scene-01-table-setting.md`
+- [x] **`events-scene-02-buffet`** (image, 16:9) — `/assets/images/events/scene-02-buffet.png` · Prompt: `prompts/cinematic/03-events/scene-02-buffet.md`
+- [x] **`events-scene-03-event-space`** (image, 16:9) — `/assets/images/events/scene-03-event-space.png` · Prompt: `prompts/cinematic/03-events/scene-03-event-space.md`
+- [x] **`events-scene-04-final-reveal`** (image, 16:9) — `/assets/images/events/scene-04-final-reveal.png` · Prompt: `prompts/cinematic/03-events/scene-04-final-reveal.md`
+- [x] **`events-video-desktop`** (video, 16:9) — `/assets/videos/events-desktop.mp4` · Prompt: `prompts/cinematic/03-events/desktop-video.md`
+- [x] **`events-video-mobile`** (video, 9:16) — `/assets/videos/events-mobile.mp4` · Prompt: `prompts/cinematic/03-events/mobile-video.md`
+- [x] **`catering-wedding-catering`** (image, 4:3) — `/assets/images/catering/wedding-catering.png` · Prompt: `prompts/editorial/catering-services/wedding-catering.md`
+- [x] **`catering-birthday-celebrations`** (image, 4:3) — `/assets/images/catering/birthday-celebrations.png` · Prompt: `prompts/editorial/catering-services/birthday-celebrations.md`
+- [x] **`catering-private-gatherings`** (image, 4:3) — `/assets/images/catering/private-gatherings.png` · Prompt: `prompts/editorial/catering-services/private-gatherings.md`
+- [x] **`catering-corporate-catering`** (image, 4:3) — `/assets/images/catering/corporate-catering.png` · Prompt: `prompts/editorial/catering-services/corporate-catering.md`
+- [x] **`catering-community-events`** (image, 4:3) — `/assets/images/catering/community-events.png` · Prompt: `prompts/editorial/catering-services/community-events.md`
+- [x] **`catering-short-eats-platters`** (image, 4:3) — `/assets/images/catering/short-eats-platters.png` · Prompt: `prompts/editorial/catering-services/short-eats-platters.md`
+- [x] **`catering-custom-catering`** (image, 4:3) — `/assets/images/catering/custom-catering.png` · Prompt: `prompts/editorial/catering-services/custom-catering.md`
+- [x] **`gallery-01-traditional-rice-and-curry`** (image, 4:5) — `/assets/images/gallery/01-traditional-rice-and-curry.png` · Prompt: `prompts/editorial/gallery/01-traditional-rice-and-curry.md`
+- [x] **`gallery-02-yellow-rice-feast`** (image, 4:5) — `/assets/images/gallery/02-yellow-rice-feast.png` · Prompt: `prompts/editorial/gallery/02-yellow-rice-feast.md`
+- [x] **`gallery-03-lamprais-unwrapped`** (image, 4:5) — `/assets/images/gallery/03-lamprais-unwrapped.png` · Prompt: `prompts/editorial/gallery/03-lamprais-unwrapped.md`
+- [x] **`gallery-04-sri-lankan-fried-rice`** (image, 4:5) — `/assets/images/gallery/04-sri-lankan-fried-rice.png` · Prompt: `prompts/editorial/gallery/04-sri-lankan-fried-rice.md`
+- [x] **`gallery-05-devilled-chicken`** (image, 4:5) — `/assets/images/gallery/05-devilled-chicken.png` · Prompt: `prompts/editorial/gallery/05-devilled-chicken.md`
+- [x] **`gallery-06-chicken-curry-closeup`** (image, 4:5) — `/assets/images/gallery/06-chicken-curry-closeup.png` · Prompt: `prompts/editorial/gallery/06-chicken-curry-closeup.md`
+- [x] **`gallery-07-black-pork-curry-closeup`** (image, 4:5) — `/assets/images/gallery/07-black-pork-curry-closeup.png` · Prompt: `prompts/editorial/gallery/07-black-pork-curry-closeup.md`
+- [x] **`gallery-08-fish-rolls-and-cutlets`** (image, 4:5) — `/assets/images/gallery/08-fish-rolls-and-cutlets.png` · Prompt: `prompts/editorial/gallery/08-fish-rolls-and-cutlets.md`
+- [x] **`gallery-09-short-eats-assortment`** (image, 4:5) — `/assets/images/gallery/09-short-eats-assortment.png` · Prompt: `prompts/editorial/gallery/09-short-eats-assortment.md`
+- [x] **`gallery-10-party-short-eats-platter`** (image, 4:5) — `/assets/images/gallery/10-party-short-eats-platter.png` · Prompt: `prompts/editorial/gallery/10-party-short-eats-platter.md`
+- [x] **`gallery-11-wedding-dining-setup`** (image, 4:5) — `/assets/images/gallery/11-wedding-dining-setup.png` · Prompt: `prompts/editorial/gallery/11-wedding-dining-setup.md`
+- [x] **`gallery-12-private-event-buffet`** (image, 4:5) — `/assets/images/gallery/12-private-event-buffet.png` · Prompt: `prompts/editorial/gallery/12-private-event-buffet.md`
+- [x] **`gallery-13-watalappan-dessert`** (image, 4:5) — `/assets/images/gallery/13-watalappan-dessert.png` · Prompt: `prompts/editorial/gallery/13-watalappan-dessert.md`
+- [x] **`gallery-14-sweet-endings-table`** (image, 4:5) — `/assets/images/gallery/14-sweet-endings-table.png` · Prompt: `prompts/editorial/gallery/14-sweet-endings-table.md`
+
+## P4 — Remaining Full Sri Lankan Menu Catalog (68/68 Integrated)
+
+- [x] **`food-chicken-fried-rice`** (image, 1:1) — `/assets/images/food/rice/chicken-fried-rice.png` · Prompt: `prompts/food/rice/chicken-fried-rice.md`
+- [x] **`food-seafood-fried-rice`** (image, 1:1) — `/assets/images/food/rice/seafood-fried-rice.png` · Prompt: `prompts/food/rice/seafood-fried-rice.md`
+- [x] **`food-egg-fried-rice`** (image, 1:1) — `/assets/images/food/rice/egg-fried-rice.png` · Prompt: `prompts/food/rice/egg-fried-rice.md`
+- [x] **`food-vegetable-fried-rice`** (image, 1:1) — `/assets/images/food/rice/vegetable-fried-rice.png` · Prompt: `prompts/food/rice/vegetable-fried-rice.md`
+- [x] **`food-sri-lankan-biryani`** (image, 1:1) — `/assets/images/food/rice/sri-lankan-biryani.png` · Prompt: `prompts/food/rice/sri-lankan-biryani.md`
+- [x] **`food-ghee-rice`** (image, 1:1) — `/assets/images/food/rice/ghee-rice.png` · Prompt: `prompts/food/rice/ghee-rice.md`
+- [x] **`food-kiribath`** (image, 1:1) — `/assets/images/food/rice/kiribath.png` · Prompt: `prompts/food/rice/kiribath.md`
+- [x] **`food-white-rice`** (image, 1:1) — `/assets/images/food/rice/white-rice.png` · Prompt: `prompts/food/rice/white-rice.md`
+- [x] **`food-red-rice`** (image, 1:1) — `/assets/images/food/rice/red-rice.png` · Prompt: `prompts/food/rice/red-rice.md`
+- [x] **`food-fish-curry`** (image, 1:1) — `/assets/images/food/curries/fish-curry.png` · Prompt: `prompts/food/curries/fish-curry.md`
+- [x] **`food-beef-curry`** (image, 1:1) — `/assets/images/food/curries/beef-curry.png` · Prompt: `prompts/food/curries/beef-curry.md`
+- [x] **`food-mutton-curry`** (image, 1:1) — `/assets/images/food/curries/mutton-curry.png` · Prompt: `prompts/food/curries/mutton-curry.md`
+- [x] **`food-prawn-curry`** (image, 1:1) — `/assets/images/food/curries/prawn-curry.png` · Prompt: `prompts/food/curries/prawn-curry.md`
+- [x] **`food-devilled-fish`** (image, 1:1) — `/assets/images/food/devilled-dishes/devilled-fish.png` · Prompt: `prompts/food/devilled-dishes/devilled-fish.md`
+- [x] **`food-devilled-prawns`** (image, 1:1) — `/assets/images/food/devilled-dishes/devilled-prawns.png` · Prompt: `prompts/food/devilled-dishes/devilled-prawns.md`
+- [x] **`food-devilled-beef`** (image, 1:1) — `/assets/images/food/devilled-dishes/devilled-beef.png` · Prompt: `prompts/food/devilled-dishes/devilled-beef.md`
+- [x] **`food-chicken-baduma`** (image, 1:1) — `/assets/images/food/devilled-dishes/chicken-baduma.png` · Prompt: `prompts/food/devilled-dishes/chicken-baduma.md`
+- [x] **`food-fried-fish`** (image, 1:1) — `/assets/images/food/devilled-dishes/fried-fish.png` · Prompt: `prompts/food/devilled-dishes/fried-fish.md`
+- [x] **`food-fried-chicken`** (image, 1:1) — `/assets/images/food/devilled-dishes/fried-chicken.png` · Prompt: `prompts/food/devilled-dishes/fried-chicken.md`
+- [x] **`food-cashew-curry`** (image, 1:1) — `/assets/images/food/accompaniments/cashew-curry.png` · Prompt: `prompts/food/accompaniments/cashew-curry.md`
+- [x] **`food-potato-curry`** (image, 1:1) — `/assets/images/food/accompaniments/potato-curry.png` · Prompt: `prompts/food/accompaniments/potato-curry.md`
+- [x] **`food-polos-curry`** (image, 1:1) — `/assets/images/food/accompaniments/polos-curry.png` · Prompt: `prompts/food/accompaniments/polos-curry.md`
+- [x] **`food-jackfruit-curry`** (image, 1:1) — `/assets/images/food/accompaniments/jackfruit-curry.png` · Prompt: `prompts/food/accompaniments/jackfruit-curry.md`
+- [x] **`food-beetroot-curry`** (image, 1:1) — `/assets/images/food/accompaniments/beetroot-curry.png` · Prompt: `prompts/food/accompaniments/beetroot-curry.md`
+- [x] **`food-green-bean-curry`** (image, 1:1) — `/assets/images/food/accompaniments/green-bean-curry.png` · Prompt: `prompts/food/accompaniments/green-bean-curry.md`
+- [x] **`food-pumpkin-curry`** (image, 1:1) — `/assets/images/food/accompaniments/pumpkin-curry.png` · Prompt: `prompts/food/accompaniments/pumpkin-curry.md`
+- [x] **`food-gotukola-sambol`** (image, 1:1) — `/assets/images/food/accompaniments/gotukola-sambol.png` · Prompt: `prompts/food/accompaniments/gotukola-sambol.md`
+- [x] **`food-seeni-sambol`** (image, 1:1) — `/assets/images/food/accompaniments/seeni-sambol.png` · Prompt: `prompts/food/accompaniments/seeni-sambol.md`
+- [x] **`food-lunu-miris`** (image, 1:1) — `/assets/images/food/accompaniments/lunu-miris.png` · Prompt: `prompts/food/accompaniments/lunu-miris.md`
+- [x] **`food-mallung`** (image, 1:1) — `/assets/images/food/accompaniments/mallung.png` · Prompt: `prompts/food/accompaniments/mallung.md`
+- [x] **`food-papadam`** (image, 1:1) — `/assets/images/food/accompaniments/papadam.png` · Prompt: `prompts/food/accompaniments/papadam.md`
+- [x] **`food-vegetable-chop-suey`** (image, 1:1) — `/assets/images/food/accompaniments/vegetable-chop-suey.png` · Prompt: `prompts/food/accompaniments/vegetable-chop-suey.md`
+- [x] **`food-cheese-kottu`** (image, 1:1) — `/assets/images/food/traditional-favourites/cheese-kottu.png` · Prompt: `prompts/food/traditional-favourites/cheese-kottu.md`
+- [x] **`food-vegetable-kottu`** (image, 1:1) — `/assets/images/food/traditional-favourites/vegetable-kottu.png` · Prompt: `prompts/food/traditional-favourites/vegetable-kottu.md`
+- [x] **`food-egg-kottu`** (image, 1:1) — `/assets/images/food/traditional-favourites/egg-kottu.png` · Prompt: `prompts/food/traditional-favourites/egg-kottu.md`
+- [x] **`food-hoppers`** (image, 1:1) — `/assets/images/food/traditional-favourites/hoppers.png` · Prompt: `prompts/food/traditional-favourites/hoppers.md`
+- [x] **`food-string-hoppers`** (image, 1:1) — `/assets/images/food/traditional-favourites/string-hoppers.png` · Prompt: `prompts/food/traditional-favourites/string-hoppers.md`
+- [x] **`food-pittu`** (image, 1:1) — `/assets/images/food/traditional-favourites/pittu.png` · Prompt: `prompts/food/traditional-favourites/pittu.md`
+- [x] **`food-pol-roti`** (image, 1:1) — `/assets/images/food/traditional-favourites/pol-roti.png` · Prompt: `prompts/food/traditional-favourites/pol-roti.md`
+- [x] **`food-paratha`** (image, 1:1) — `/assets/images/food/traditional-favourites/paratha.png` · Prompt: `prompts/food/traditional-favourites/paratha.md`
+- [x] **`food-godamba-roti`** (image, 1:1) — `/assets/images/food/traditional-favourites/godamba-roti.png` · Prompt: `prompts/food/traditional-favourites/godamba-roti.md`
+- [x] **`food-kiribath-lunu-miris`** (image, 1:1) — `/assets/images/food/traditional-favourites/kiribath-lunu-miris.png` · Prompt: `prompts/food/traditional-favourites/kiribath-lunu-miris.md`
+- [x] **`food-caramel-pudding`** (image, 1:1) — `/assets/images/food/desserts/caramel-pudding.png` · Prompt: `prompts/food/desserts/caramel-pudding.md`
+- [x] **`food-coconut-pudding`** (image, 1:1) — `/assets/images/food/desserts/coconut-pudding.png` · Prompt: `prompts/food/desserts/coconut-pudding.md`
+- [x] **`food-kokis`** (image, 1:1) — `/assets/images/food/desserts/kokis.png` · Prompt: `prompts/food/desserts/kokis.md`
+- [x] **`food-kavum`** (image, 1:1) — `/assets/images/food/desserts/kavum.png` · Prompt: `prompts/food/desserts/kavum.md`
+- [x] **`food-mung-kavum`** (image, 1:1) — `/assets/images/food/desserts/mung-kavum.png` · Prompt: `prompts/food/desserts/mung-kavum.md`
+- [x] **`food-aluwa`** (image, 1:1) — `/assets/images/food/desserts/aluwa.png` · Prompt: `prompts/food/desserts/aluwa.md`
+- [x] **`food-aasmi`** (image, 1:1) — `/assets/images/food/desserts/aasmi.png` · Prompt: `prompts/food/desserts/aasmi.md`
+- [x] **`food-pani-walalu`** (image, 1:1) — `/assets/images/food/desserts/pani-walalu.png` · Prompt: `prompts/food/desserts/pani-walalu.md`
+- [x] **`food-butter-cake`** (image, 1:1) — `/assets/images/food/desserts/butter-cake.png` · Prompt: `prompts/food/desserts/butter-cake.md`
+- [x] **`food-coconut-toffee`** (image, 1:1) — `/assets/images/food/desserts/coconut-toffee.png` · Prompt: `prompts/food/desserts/coconut-toffee.md`
+- [x] **`food-fruit-platters`** (image, 1:1) — `/assets/images/food/desserts/fruit-platters.png` · Prompt: `prompts/food/desserts/fruit-platters.md`
+- [x] **`short-eat-whole-vegetable-cutlets`** (image, 4:3) — `/assets/images/food/short-eats/whole/vegetable-cutlets-whole.png` · Prompt: `prompts/food/short-eats/whole-products/vegetable-cutlets.md`
+- [x] **`short-eat-whole-fish-puffs`** (image, 4:3) — `/assets/images/food/short-eats/whole/fish-puffs-whole.png` · Prompt: `prompts/food/short-eats/whole-products/fish-puffs.md`
+- [x] **`short-eat-whole-chicken-puffs`** (image, 4:3) — `/assets/images/food/short-eats/whole/chicken-puffs-whole.png` · Prompt: `prompts/food/short-eats/whole-products/chicken-puffs.md`
+- [x] **`short-eat-whole-vegetable-puffs`** (image, 4:3) — `/assets/images/food/short-eats/whole/vegetable-puffs-whole.png` · Prompt: `prompts/food/short-eats/whole-products/vegetable-puffs.md`
+- [x] **`short-eat-whole-chicken-patties`** (image, 4:3) — `/assets/images/food/short-eats/whole/chicken-patties-whole.png` · Prompt: `prompts/food/short-eats/whole-products/chicken-patties.md`
+- [x] **`short-eat-whole-vegetable-patties`** (image, 4:3) — `/assets/images/food/short-eats/whole/vegetable-patties-whole.png` · Prompt: `prompts/food/short-eats/whole-products/vegetable-patties.md`
+- [x] **`short-eat-whole-egg-buns`** (image, 4:3) — `/assets/images/food/short-eats/whole/egg-buns-whole.png` · Prompt: `prompts/food/short-eats/whole-products/egg-buns.md`
+- [x] **`short-eat-whole-sausage-buns`** (image, 4:3) — `/assets/images/food/short-eats/whole/sausage-buns-whole.png` · Prompt: `prompts/food/short-eats/whole-products/sausage-buns.md`
+- [x] **`short-eat-whole-egg-rolls`** (image, 4:3) — `/assets/images/food/short-eats/whole/egg-rolls-whole.png` · Prompt: `prompts/food/short-eats/whole-products/egg-rolls.md`
+- [x] **`short-eat-whole-samosas`** (image, 4:3) — `/assets/images/food/short-eats/whole/samosas-whole.png` · Prompt: `prompts/food/short-eats/whole-products/samosas.md`
+- [x] **`short-eat-whole-ulundu-vadai`** (image, 4:3) — `/assets/images/food/short-eats/whole/ulundu-vadai-whole.png` · Prompt: `prompts/food/short-eats/whole-products/ulundu-vadai.md`
+- [x] **`short-eat-whole-parippu-vadai`** (image, 4:3) — `/assets/images/food/short-eats/whole/parippu-vadai-whole.png` · Prompt: `prompts/food/short-eats/whole-products/parippu-vadai.md`
+- [x] **`short-eat-whole-chinese-rolls`** (image, 4:3) — `/assets/images/food/short-eats/whole/chinese-rolls-whole.png` · Prompt: `prompts/food/short-eats/whole-products/chinese-rolls.md`
+- [x] **`short-eat-whole-mini-sandwiches`** (image, 4:3) — `/assets/images/food/short-eats/whole/mini-sandwiches-whole.png` · Prompt: `prompts/food/short-eats/whole-products/mini-sandwiches.md`
+- [x] **`short-eat-whole-party-savoury-pastries`** (image, 4:3) — `/assets/images/food/short-eats/whole/party-savoury-pastries-whole.png` · Prompt: `prompts/food/short-eats/whole-products/party-savoury-pastries.md`
+

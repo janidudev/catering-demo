@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" width="900" height="1600" role="img" aria-label="Ceylon Table vertical studio placeholder">
+  <defs>
+    <radialGradient id="bg-glow-v" cx="50%" cy="44%" r="60%">
+      <stop offset="0%" stop-color="#232623" />
+      <stop offset="100%" stop-color="#101110" />
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1600" fill="url(#bg-glow-v)" />
+  <rect x="40" y="40" width="820" height="1520" fill="none" stroke="#232623" stroke-width="1.5" />
+  <circle cx="450" cy="720" r="160" fill="none" stroke="#2F332F" stroke-width="1.5" />
+  <circle cx="450" cy="720" r="118" fill="none" stroke="#3B403B" stroke-width="1" stroke-dasharray="4 6" />
+  <circle cx="450" cy="720" r="6" fill="#C6F36B" />
+  <text x="450" y="948" text-anchor="middle" fill="#F7F6F2" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" letter-spacing="6">CEYLON TABLE</text>
+  <text x="450" y="982" text-anchor="middle" fill="#B9B9AF" font-family="system-ui, -apple-system, sans-serif" font-size="13" letter-spacing="3">MOBILE STUDIO FRAME · 9:16</text>
+</svg>
