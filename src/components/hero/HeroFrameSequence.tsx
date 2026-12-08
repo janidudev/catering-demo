@@ -48,6 +48,151 @@ export function HeroFrameSequence({
       }
     };
 
+    let autoPlayRaf: number | null = null;
+    let isAutoPlaying = false;
+    let hasAutoPlayed = false;
+    let inertiaGuardUntil = 0;
+    let touchStartY: number | null = null;
+
+    const stopAutoPlay = (withInertiaGuard = false) => {
+      if (autoPlayRaf !== null) {
+        window.cancelAnimationFrame(autoPlayRaf);
+        autoPlayRaf = null;
+      }
+      isAutoPlaying = false;
+      if (withInertiaGuard) {
+        // Absorb residual trackpad/wheel momentum for 350ms after landing on #story
+        inertiaGuardUntil = performance.now() + 350;
+      }
+    };
+
+    const startOneScrollAutoPlay = () => {
+      if (isAutoPlaying || hasAutoPlayed) return;
+      hasAutoPlayed = true;
+      isAutoPlaying = true;
+
+      const startY = window.scrollY;
+      const heroTop = triggerEl.offsetTop;
+      const heroHeight = triggerEl.offsetHeight;
+      const vh = window.innerHeight;
+      // End of pinned hero sequence (progress = 1.0, frame 239)
+      const sequenceEndY = Math.max(startY, heroTop + heroHeight - vh);
+      // Top of next section (#story) — next viewport height
+      const nextSectionY = heroTop + heroHeight;
+
+      const seqDurationMs = 3200; // Full 240-frame cinematic showcase at 60 FPS
+      const revealDurationMs = 750; // Smooth glide into the next viewport (#story)
+      const totalDurationMs = seqDurationMs + revealDurationMs;
+      const t0 = performance.now();
+
+      const easeInOutSine = (t: number) => -(Math.cos(Math.PI * t) - 1) / 2;
+      const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+
+      const step = (now: number) => {
+        if (!isAutoPlaying || document.hidden) {
+          stopAutoPlay();
+          return;
+        }
+        const elapsed = now - t0;
+
+        if (elapsed < seqDurationMs) {
+          const p = Math.min(1, elapsed / seqDurationMs);
+          const eased = easeInOutSine(p);
+          const y = startY + (sequenceEndY - startY) * eased;
+          window.scrollTo(0, y);
+          autoPlayRaf = window.requestAnimationFrame(step);
+        } else if (elapsed < totalDurationMs) {
+          const p = Math.min(1, (elapsed - seqDurationMs) / revealDurationMs);
+          const eased = easeOutCubic(p);
+          const y = sequenceEndY + (nextSectionY - sequenceEndY) * eased;
+          window.scrollTo(0, y);
+          autoPlayRaf = window.requestAnimationFrame(step);
+        } else {
+          window.scrollTo(0, nextSectionY);
+          stopAutoPlay(true);
+        }
+      };
+
+      autoPlayRaf = window.requestAnimationFrame(step);
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (isAutoPlaying || performance.now() < inertiaGuardUntil) {
+        e.preventDefault();
+        return;
+      }
+      if (!hasAutoPlayed && window.scrollY <= 160 && e.deltaY > 4) {
+        e.preventDefault();
+        startOneScrollAutoPlay();
+      }
+    };
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length === 1) {
+        touchStartY = e.touches[0].clientY;
+      }
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (isAutoPlaying || performance.now() < inertiaGuardUntil) {
+        e.preventDefault();
+        return;
+      }
+      if (
+        !hasAutoPlayed &&
+        touchStartY !== null &&
+        window.scrollY <= 160 &&
+        e.touches.length === 1
+      ) {
+        const deltaY = touchStartY - e.touches[0].clientY;
+        if (deltaY > 14) {
+          e.preventDefault();
+          touchStartY = null;
+          startOneScrollAutoPlay();
+        }
+      }
+    };
+
+    const onTouchEnd = () => {
+      touchStartY = null;
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (isAutoPlaying) {
+        if (e.key === "Escape") {
+          stopAutoPlay();
+        }
+        return;
+      }
+      if (
+        !hasAutoPlayed &&
+        window.scrollY <= 40 &&
+        (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ")
+      ) {
+        const tag = (e.target as HTMLElement | null)?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "BUTTON") {
+          return;
+        }
+        e.preventDefault();
+        startOneScrollAutoPlay();
+      }
+    };
+
+    const onInteractiveClick = (e: MouseEvent) => {
+      if (!isAutoPlaying) return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("a, button")) {
+        stopAutoPlay();
+      }
+    };
+
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("click", onInteractiveClick, { capture: true });
+
     const ctx = gsap.context(() => {
       const overlayEl = overlayRef.current;
       const vignetteEl = vignetteRef.current;
@@ -89,6 +234,13 @@ export function HeroFrameSequence({
     }, triggerEl);
 
     return () => {
+      stopAutoPlay();
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("click", onInteractiveClick, { capture: true });
       emitImmersion(false);
       ctx.revert();
     };
