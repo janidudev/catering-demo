@@ -49,71 +49,116 @@ export function HeroFrameSequence({
     };
 
     let autoPlayRaf: number | null = null;
+    let safetyTimer: number | null = null;
     let isAutoPlaying = false;
-    let hasAutoPlayed = false;
     let inertiaGuardUntil = 0;
     let touchStartY: number | null = null;
+
+    const getHeroBounds = () => {
+      const heroTop = triggerEl.offsetTop;
+      const heroHeight = triggerEl.offsetHeight;
+      const vh = window.innerHeight;
+      return {
+        heroTop,
+        sequenceEndY: Math.max(0, heroTop + heroHeight - vh),
+        nextSectionY: heroTop + heroHeight,
+      };
+    };
 
     const stopAutoPlay = (withInertiaGuard = false) => {
       if (autoPlayRaf !== null) {
         window.cancelAnimationFrame(autoPlayRaf);
         autoPlayRaf = null;
       }
+      if (safetyTimer !== null) {
+        window.clearTimeout(safetyTimer);
+        safetyTimer = null;
+      }
       isAutoPlaying = false;
       if (withInertiaGuard) {
-        // Absorb residual trackpad/wheel momentum for 350ms after landing on #story
+        // Absorb residual trackpad/wheel momentum for 350ms after landing
         inertiaGuardUntil = performance.now() + 350;
       }
     };
 
-    const startOneScrollAutoPlay = () => {
-      if (isAutoPlaying || hasAutoPlayed) return;
-      hasAutoPlayed = true;
+    const startHeroTransition = (direction: "forward" | "reverse") => {
+      if (isAutoPlaying) return;
       isAutoPlaying = true;
 
       const startY = window.scrollY;
-      const heroTop = triggerEl.offsetTop;
-      const heroHeight = triggerEl.offsetHeight;
-      const vh = window.innerHeight;
-      // End of pinned hero sequence (progress = 1.0, frame 239)
-      const sequenceEndY = Math.max(startY, heroTop + heroHeight - vh);
-      // Top of next section (#story) — next viewport height
-      const nextSectionY = heroTop + heroHeight;
-
-      const seqDurationMs = 3200; // Full 240-frame cinematic showcase at 60 FPS
-      const revealDurationMs = 750; // Smooth glide into the next viewport (#story)
-      const totalDurationMs = seqDurationMs + revealDurationMs;
+      const { heroTop, sequenceEndY, nextSectionY } = getHeroBounds();
       const t0 = performance.now();
 
       const easeInOutSine = (t: number) => -(Math.cos(Math.PI * t) - 1) / 2;
       const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
-      const step = (now: number) => {
-        if (!isAutoPlaying || document.hidden) {
-          stopAutoPlay();
-          return;
-        }
-        const elapsed = now - t0;
+      if (direction === "forward") {
+        const seqDurationMs = 3200; // Full 240-frame cinematic showcase at 60 FPS
+        const revealDurationMs = 750; // Smooth glide into #story
+        const totalDurationMs = seqDurationMs + revealDurationMs;
 
-        if (elapsed < seqDurationMs) {
-          const p = Math.min(1, elapsed / seqDurationMs);
-          const eased = easeInOutSine(p);
-          const y = startY + (sequenceEndY - startY) * eased;
-          window.scrollTo(0, y);
-          autoPlayRaf = window.requestAnimationFrame(step);
-        } else if (elapsed < totalDurationMs) {
-          const p = Math.min(1, (elapsed - seqDurationMs) / revealDurationMs);
-          const eased = easeOutCubic(p);
-          const y = sequenceEndY + (nextSectionY - sequenceEndY) * eased;
-          window.scrollTo(0, y);
-          autoPlayRaf = window.requestAnimationFrame(step);
-        } else {
+        // Hard safety fallback so scroll lock can never get stuck
+        safetyTimer = window.setTimeout(() => {
           window.scrollTo(0, nextSectionY);
           stopAutoPlay(true);
-        }
-      };
+        }, totalDurationMs + 400);
 
-      autoPlayRaf = window.requestAnimationFrame(step);
+        const step = (now: number) => {
+          if (!isAutoPlaying) return;
+          if (document.hidden) {
+            window.scrollTo(0, nextSectionY);
+            stopAutoPlay(false);
+            return;
+          }
+          const elapsed = now - t0;
+
+          if (elapsed < seqDurationMs) {
+            const p = Math.min(1, elapsed / seqDurationMs);
+            const eased = easeInOutSine(p);
+            window.scrollTo(0, startY + (sequenceEndY - startY) * eased);
+            autoPlayRaf = window.requestAnimationFrame(step);
+          } else if (elapsed < totalDurationMs) {
+            const p = Math.min(1, (elapsed - seqDurationMs) / revealDurationMs);
+            const eased = easeOutCubic(p);
+            window.scrollTo(0, sequenceEndY + (nextSectionY - sequenceEndY) * eased);
+            autoPlayRaf = window.requestAnimationFrame(step);
+          } else {
+            window.scrollTo(0, nextSectionY);
+            stopAutoPlay(true);
+          }
+        };
+
+        autoPlayRaf = window.requestAnimationFrame(step);
+      } else {
+        // Smooth cinematic reverse rewind back to hero top (scrollY = 0)
+        const reverseDurationMs = 2000;
+
+        safetyTimer = window.setTimeout(() => {
+          window.scrollTo(0, heroTop);
+          stopAutoPlay(true);
+        }, reverseDurationMs + 400);
+
+        const stepReverse = (now: number) => {
+          if (!isAutoPlaying) return;
+          if (document.hidden) {
+            window.scrollTo(0, heroTop);
+            stopAutoPlay(false);
+            return;
+          }
+          const elapsed = now - t0;
+          if (elapsed < reverseDurationMs) {
+            const p = Math.min(1, elapsed / reverseDurationMs);
+            const eased = easeInOutSine(p);
+            window.scrollTo(0, startY + (heroTop - startY) * eased);
+            autoPlayRaf = window.requestAnimationFrame(stepReverse);
+          } else {
+            window.scrollTo(0, heroTop);
+            stopAutoPlay(true);
+          }
+        };
+
+        autoPlayRaf = window.requestAnimationFrame(stepReverse);
+      }
     };
 
     const onWheel = (e: WheelEvent) => {
@@ -121,9 +166,20 @@ export function HeroFrameSequence({
         e.preventDefault();
         return;
       }
-      if (!hasAutoPlayed && window.scrollY <= 160 && e.deltaY > 4) {
+      const y = window.scrollY;
+      const { nextSectionY } = getHeroBounds();
+
+      // Any downward scroll while inside the hero triggers full forward playback to #story
+      if (e.deltaY > 4 && y < nextSectionY - 12) {
         e.preventDefault();
-        startOneScrollAutoPlay();
+        startHeroTransition("forward");
+        return;
+      }
+
+      // Any upward scroll from the top of #story or inside the hero smoothly rewinds to hero top
+      if (e.deltaY < -4 && y > 12 && y <= nextSectionY + 48) {
+        e.preventDefault();
+        startHeroTransition("reverse");
       }
     };
 
@@ -138,17 +194,21 @@ export function HeroFrameSequence({
         e.preventDefault();
         return;
       }
-      if (
-        !hasAutoPlayed &&
-        touchStartY !== null &&
-        window.scrollY <= 160 &&
-        e.touches.length === 1
-      ) {
+      if (touchStartY !== null && e.touches.length === 1) {
         const deltaY = touchStartY - e.touches[0].clientY;
-        if (deltaY > 14) {
+        const y = window.scrollY;
+        const { nextSectionY } = getHeroBounds();
+
+        if (deltaY > 14 && y < nextSectionY - 12) {
           e.preventDefault();
           touchStartY = null;
-          startOneScrollAutoPlay();
+          startHeroTransition("forward");
+          return;
+        }
+        if (deltaY < -14 && y > 12 && y <= nextSectionY + 48) {
+          e.preventDefault();
+          touchStartY = null;
+          startHeroTransition("reverse");
         }
       }
     };
@@ -160,21 +220,30 @@ export function HeroFrameSequence({
     const onKeyDown = (e: KeyboardEvent) => {
       if (isAutoPlaying) {
         if (e.key === "Escape") {
-          stopAutoPlay();
+          stopAutoPlay(false);
         }
         return;
       }
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "BUTTON") {
+        return;
+      }
+      const y = window.scrollY;
+      const { nextSectionY } = getHeroBounds();
+
       if (
-        !hasAutoPlayed &&
-        window.scrollY <= 40 &&
-        (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ")
+        (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") &&
+        y < nextSectionY - 12
       ) {
-        const tag = (e.target as HTMLElement | null)?.tagName;
-        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "BUTTON") {
-          return;
-        }
         e.preventDefault();
-        startOneScrollAutoPlay();
+        startHeroTransition("forward");
+      } else if (
+        (e.key === "ArrowUp" || e.key === "PageUp") &&
+        y > 12 &&
+        y <= nextSectionY + 48
+      ) {
+        e.preventDefault();
+        startHeroTransition("reverse");
       }
     };
 
@@ -182,7 +251,7 @@ export function HeroFrameSequence({
       if (!isAutoPlaying) return;
       const target = e.target as HTMLElement | null;
       if (target?.closest("a, button")) {
-        stopAutoPlay();
+        stopAutoPlay(false);
       }
     };
 
