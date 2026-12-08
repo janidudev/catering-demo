@@ -2,7 +2,7 @@
 
 import React, { useRef } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { CinematicHeroEngine } from "@/components/animation/CinematicHeroEngine";
+import { HeroFrameSequence } from "@/components/hero/HeroFrameSequence";
 import { CinematicScrollSection } from "@/components/animation/CinematicScrollSection";
 import { useEnquiry } from "@/context/EnquiryContext";
 import { siteConfig } from "@/data/site-config";
@@ -26,9 +26,9 @@ export function HeroSection() {
         className="relative h-[260svh] lg:h-[320svh] motion-reduce:h-[100svh]"
       >
         <div className="sticky top-0 flex h-[100svh] w-full items-end overflow-hidden bg-[#101110]">
-          {/* Instant first-frame WebP poster + device-matched scrubbable video engine */}
+          {/* Instant first-frame WebP poster + HTML5 Canvas WebP frame sequence */}
           <div className="absolute inset-0">
-            <CinematicHeroEngine
+            <HeroFrameSequence
               triggerRef={containerRef}
               overlayRef={overlayRef}
               vignetteRef={vignetteRef}

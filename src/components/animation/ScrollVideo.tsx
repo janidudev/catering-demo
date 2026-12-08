@@ -127,7 +127,13 @@ export function ScrollVideo({
       ) {
         return;
       }
-      const clamped = Math.max(0, Math.min(videoEl.duration - 0.04, desiredTime));
+      let clamped = Math.max(0, Math.min(videoEl.duration - 0.04, desiredTime));
+      if (videoEl.readyState < 4 && videoEl.buffered.length > 0) {
+        const maxBuffered = videoEl.buffered.end(videoEl.buffered.length - 1);
+        if (clamped > maxBuffered) {
+          clamped = Math.max(0, maxBuffered - 0.04);
+        }
+      }
       if (Math.abs(clamped - lastAppliedTime) < 0.03) return;
       isSeeking = true;
       lastAppliedTime = clamped;

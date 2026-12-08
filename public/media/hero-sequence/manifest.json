@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-08T22:07:23.435Z",
+  "frameCount": 240,
+  "fps": 24,
+  "duration": 10,
+  "posters": {
+    "desktop": "/media/hero-sequence/poster.webp",
+    "mobile": "/media/hero-sequence/poster-mobile.webp"
+  },
+  "sources": {
+    "desktop": {
+      "file": "New-Hero-Lg.mp4",
+      "sizeBytes": 9592353,
+      "codec": "h264",
+      "profile": "High",
+      "width": 1920,
+      "height": 1080,
+      "fps": 24,
+      "duration": 10,
+      "frameCount": 240,
+      "pixFmt": "yuv420p",
+      "colorSpace": "smpte170m",
+      "bitRate": 7515636
+    },
+    "mobile": {
+      "file": "New-Hero-Sm.mp4",
+      "sizeBytes": 10310476,
+      "codec": "h264",
+      "profile": "High",
+      "width": 1080,
+      "height": 1920,
+      "fps": 24,
+      "duration": 10,
+      "frameCount": 240,
+      "pixFmt": "yuv420p",
+      "colorSpace": "smpte170m",
+      "bitRate": 8090050
+    }
+  },
+  "variants": {
+    "desktop": {
+      "name": "desktop",
+      "width": 1920,
+      "height": 1080,
+      "quality": 84,
+      "frameCount": 240,
+      "basePath": "/media/hero-sequence/desktop",
+      "filenamePattern": "frame_%06d.webp",
+      "totalBytes": 25197288,
+      "totalMB": 24.03,
+      "avgBytes": 104989,
+      "avgKB": 102.5,
+      "minKB": 43.9,
+      "maxKB": 190.5
+    },
+    "tablet": {
+      "name": "tablet",
+      "width": 1280,
+      "height": 720,
+      "quality": 80,
+      "frameCount": 240,
+      "basePath": "/media/hero-sequence/tablet",
+      "filenamePattern": "frame_%06d.webp",
+      "totalBytes": 13400486,
+      "totalMB": 12.78,
+      "avgBytes": 55835,
+      "avgKB": 54.5,
+      "minKB": 22.1,
+      "maxKB": 102.1
+    },
+    "mobile": {
+      "name": "mobile",
+      "width": 720,
+      "height": 1280,
+      "quality": 78,
+      "frameCount": 240,
+      "basePath": "/media/hero-sequence/mobile",
+      "filenamePattern": "frame_%06d.webp",
+      "totalBytes": 13309928,
+      "totalMB": 12.69,
+      "avgBytes": 55458,
+      "avgKB": 54.2,
+      "minKB": 21.5,
+      "maxKB": 95.6
+    }
+  }
+}

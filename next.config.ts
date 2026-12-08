@@ -24,6 +24,26 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Immutable WebP hero frame sequence assets — served straight from Vercel Edge CDN
+        source: "/media/hero-sequence/:variant(desktop|tablet|mobile)/:frame*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        // Hero sequence manifest & posters — cacheable with stale-while-revalidate
+        source: "/media/hero-sequence/:file(manifest\\.json|poster\\.webp|poster-mobile\\.webp)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+      {
         // Pre-optimised WebP image derivatives
         source: "/assets/images-opt/:path*",
         headers: [
