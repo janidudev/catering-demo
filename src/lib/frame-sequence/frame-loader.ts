@@ -1,5 +1,4 @@
 import { BoundedFrameCache } from "./frame-cache";
-import type { DecodedFrame } from "./types";
 
 export interface FrameLoaderOptions {
   basePath: string;
@@ -8,12 +7,13 @@ export interface FrameLoaderOptions {
   maxConcurrency: number;
   aheadWindow: number;
   behindWindow: number;
+  version?: number;
   onFrameDecoded: (index: number) => void;
 }
 
-export function formatFrameUrl(basePath: string, zeroBasedIndex: number): string {
+export function formatFrameUrl(basePath: string, zeroBasedIndex: number, version?: number): string {
   const num = String(zeroBasedIndex + 1).padStart(6, "0");
-  return `${basePath}/frame_${num}.webp`;
+  return version ? `${basePath}/frame_${num}.webp?v=${version}` : `${basePath}/frame_${num}.webp`;
 }
 
 const SUPPORTS_IMAGE_BITMAP = typeof window !== "undefined" && typeof window.createImageBitmap === "function";
@@ -51,9 +51,11 @@ export class ProgressiveFrameLoader {
   private readonly maxConcurrency: number;
   private readonly aheadWindow: number;
   private readonly behindWindow: number;
+  private readonly version?: number;
   private readonly onFrameDecoded: (index: number) => void;
 
   private readonly inFlight = new Map<number, AbortController>();
+  private readonly blobCache = new Map<number, Blob>();
   private queue: number[] = [];
   private focusIndex = 0;
   private direction: 1 | -1 = 1;
@@ -71,32 +73,35 @@ export class ProgressiveFrameLoader {
     this.maxConcurrency = options.maxConcurrency;
     this.aheadWindow = options.aheadWindow;
     this.behindWindow = options.behindWindow;
+    this.version = options.version;
     this.onFrameDecoded = options.onFrameDecoded;
   }
 
   /**
-   * Updates the active scroll focus and reprioritizes the fetch queue
-   * along the current scroll direction.
+   * Updates the active scroll focus and reprioritizes the fetch queue:
+   * 1. Exact target & directional lookahead/reverse window (decodes straight to ImageBitmap cache)
+   * 2. Evenly spaced keyframes across 0..frameCount-1 (zero blank gaps on fast jumps)
+   * 3. Remaining frames into compressed WebP blobCache (~4-6 MB total RAM) for instant repeat/reverse scrubs
    */
   prioritize(targetIndex: number, direction: 1 | -1): void {
     if (this.destroyed) return;
     this.focusIndex = Math.max(0, Math.min(this.frameCount - 1, targetIndex));
     this.direction = direction;
 
-    // Abort in-flight requests that are now far from the user's scroll position
+    const activeWindow = Math.max(this.aheadWindow, this.behindWindow) + 4;
     const abortRadius = Math.max(this.aheadWindow + 12, 24);
     for (const [idx, controller] of this.inFlight.entries()) {
-      if (idx !== 0 && Math.abs(idx - this.focusIndex) > abortRadius) {
+      if (idx !== 0 && idx % 4 !== 0 && Math.abs(idx - this.focusIndex) > abortRadius) {
         controller.abort();
         this.inFlight.delete(idx);
         this.requestsAborted++;
       }
     }
 
-    // Build prioritized list: exact target -> directional lookahead -> smaller reverse buffer
     const desired: number[] = [];
     const seen = new Set<number>();
-    const pushIfNeeded = (idx: number) => {
+
+    const pushActiveIfNeeded = (idx: number) => {
       if (idx < 0 || idx >= this.frameCount || seen.has(idx)) return;
       seen.add(idx);
       if (!this.cache.has(idx) && !this.inFlight.has(idx)) {
@@ -104,16 +109,37 @@ export class ProgressiveFrameLoader {
       }
     };
 
-    pushIfNeeded(this.focusIndex);
+    const pushBlobIfNeeded = (idx: number) => {
+      if (idx < 0 || idx >= this.frameCount || seen.has(idx)) return;
+      seen.add(idx);
+      const isNearFocus = Math.abs(idx - this.focusIndex) <= activeWindow;
+      const alreadyFetched = this.cache.has(idx) || (this.blobCache.has(idx) && !isNearFocus && this.cache.size >= this.cache.capacity);
+      if (!alreadyFetched && !this.cache.has(idx) && !this.inFlight.has(idx)) {
+        desired.push(idx);
+      }
+    };
 
-    // Interleave nearest forward + immediate reverse neighbor so both directions feel instant
+    // Tier 1: Active focus & directional scroll buffer
+    pushActiveIfNeeded(this.focusIndex);
     const maxStep = Math.max(this.aheadWindow, this.behindWindow);
     for (let step = 1; step <= maxStep; step++) {
       if (step <= this.aheadWindow) {
-        pushIfNeeded(this.focusIndex + step * this.direction);
+        pushActiveIfNeeded(this.focusIndex + step * this.direction);
       }
       if (step <= this.behindWindow) {
-        pushIfNeeded(this.focusIndex - step * this.direction);
+        pushActiveIfNeeded(this.focusIndex - step * this.direction);
+      }
+    }
+
+    // Tier 2: Uniform keyframe scaffold so even immediate fast first-scrolls stay smooth
+    for (let k = 0; k < this.frameCount; k += 4) {
+      pushBlobIfNeeded(k);
+    }
+
+    // Tier 3: Prewarm all remaining compressed WebP blobs in background
+    if (SUPPORTS_IMAGE_BITMAP) {
+      for (let k = 0; k < this.frameCount; k++) {
+        pushBlobIfNeeded(k);
       }
     }
 
@@ -136,33 +162,47 @@ export class ProgressiveFrameLoader {
     this.inFlight.set(index, controller);
     this.requestsStarted++;
 
-    const url = formatFrameUrl(this.basePath, index);
+    const url = formatFrameUrl(this.basePath, index, this.version);
     try {
-      let decoded: DecodedFrame;
-
       if (SUPPORTS_IMAGE_BITMAP) {
-        const res = await fetch(url, {
-          signal: controller.signal,
-          cache: "force-cache",
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const blob = await res.blob();
-        if (this.destroyed || controller.signal.aborted) return;
-        decoded = await window.createImageBitmap(blob);
-      } else {
-        decoded = await decodeImageFallback(url);
-      }
-
-      if (this.destroyed || controller.signal.aborted) {
-        if (typeof ImageBitmap !== "undefined" && decoded instanceof ImageBitmap) {
-          decoded.close();
+        let blob = this.blobCache.get(index);
+        if (!blob) {
+          const res = await fetch(url, {
+            signal: controller.signal,
+            cache: "force-cache",
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          blob = await res.blob();
+          if (this.destroyed || controller.signal.aborted) return;
+          this.blobCache.set(index, blob);
         }
-        return;
-      }
 
-      this.cache.set(index, decoded);
-      this.requestsCompleted++;
-      this.onFrameDecoded(index);
+        const activeWindow = Math.max(this.aheadWindow, this.behindWindow) + 4;
+        const shouldDecodeBitmap =
+          Math.abs(index - this.focusIndex) <= activeWindow ||
+          this.cache.size < this.cache.capacity;
+
+        if (!shouldDecodeBitmap) {
+          this.requestsCompleted++;
+          return;
+        }
+
+        const decoded = await window.createImageBitmap(blob);
+        if (this.destroyed || controller.signal.aborted) {
+          decoded.close();
+          return;
+        }
+
+        this.cache.set(index, decoded);
+        this.requestsCompleted++;
+        this.onFrameDecoded(index);
+      } else {
+        const decoded = await decodeImageFallback(url);
+        if (this.destroyed || controller.signal.aborted) return;
+        this.cache.set(index, decoded);
+        this.requestsCompleted++;
+        this.onFrameDecoded(index);
+      }
     } catch (err) {
       if ((err as { name?: string })?.name !== "AbortError") {
         this.decodeErrors++;
@@ -182,5 +222,6 @@ export class ProgressiveFrameLoader {
       controller.abort();
     }
     this.inFlight.clear();
+    this.blobCache.clear();
   }
 }

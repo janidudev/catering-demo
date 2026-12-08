@@ -50,34 +50,34 @@ function selectAdaptiveBudget(): VariantBudget | null {
   if (width < 768) {
     return {
       variant: "mobile",
-      maxCache: deviceMemory <= 4 ? 22 : 30,
-      maxConcurrency: slowNet ? 3 : 4,
-      aheadWindow: slowNet ? 10 : 16,
+      maxCache: deviceMemory <= 4 ? 24 : 32,
+      maxConcurrency: slowNet ? 4 : 6,
+      aheadWindow: slowNet ? 12 : 18,
       behindWindow: 6,
       maxDpr: 1.5,
     };
   }
 
   // Tablet / mid-range laptop / low-memory / slow-network desktop
-  if (width < 1280 || deviceMemory <= 4 || slowNet) {
+  if (width < 1024 || deviceMemory <= 4 || slowNet) {
     return {
       variant: "tablet",
-      maxCache: 42,
-      maxConcurrency: slowNet ? 4 : 5,
-      aheadWindow: 18,
+      maxCache: 40,
+      maxConcurrency: slowNet ? 4 : 6,
+      aheadWindow: 20,
       behindWindow: 8,
-      maxDpr: 1.75,
+      maxDpr: 1.25,
     };
   }
 
-  // Full HD 1920x1080 crisp desktop & 4K screens
+  // Sharp 1440x810 desktop with low fill-rate DPR cap for locked 60fps scrubs
   return {
     variant: "desktop",
-    maxCache: 60,
-    maxConcurrency: 6,
-    aheadWindow: 24,
+    maxCache: 56,
+    maxConcurrency: 8,
+    aheadWindow: 28,
     behindWindow: 10,
-    maxDpr: 2,
+    maxDpr: 1.25,
   };
 }
 
@@ -109,7 +109,7 @@ export function useFrameSequence(): UseFrameSequenceReturn {
     height: number;
     ready: boolean;
   }>({
-    totalFrames: 240,
+    totalFrames: 120,
     targetFrame: 0,
     direction: 1,
     rafId: null,
@@ -199,6 +199,7 @@ export function useFrameSequence(): UseFrameSequenceReturn {
           maxConcurrency: budget.maxConcurrency,
           aheadWindow: budget.aheadWindow,
           behindWindow: budget.behindWindow,
+          version: manifest.version,
           onFrameDecoded: (decodedIdx) => {
             const s = stateRef.current;
             // Redraw immediately if the newly decoded frame matches or improves upon what is shown

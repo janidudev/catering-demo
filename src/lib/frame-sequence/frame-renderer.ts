@@ -82,7 +82,7 @@ export class CanvasFrameRenderer {
     }
 
     this.ctx.imageSmoothingEnabled = true;
-    this.ctx.imageSmoothingQuality = "high";
+    this.ctx.imageSmoothingQuality = "medium";
     this.ctx.drawImage(
       frame,
       sx,

@@ -66,6 +66,12 @@ export default function RootLayout({
       <head>
         <link
           rel="preload"
+          href="/media/hero-sequence/manifest.json"
+          as="fetch"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
           as="image"
           href="/assets/images/hero/hero-desktop-poster-1600.webp"
           imageSrcSet="/assets/images/hero/hero-desktop-poster-1280.webp 1280w, /assets/images/hero/hero-desktop-poster-1600.webp 1600w, /assets/images/hero/hero-desktop-poster-1920.webp 1920w"

@@ -70,7 +70,7 @@ function probeVideo(filePath) {
   };
 }
 
-function extractVariant({ name, sourcePath, width, height, quality }) {
+function extractVariant({ name, sourcePath, width, height, quality, fps }) {
   const outDir = path.join(OUT_ROOT, name);
   fs.mkdirSync(outDir, { recursive: true });
 
@@ -86,16 +86,14 @@ function extractVariant({ name, sourcePath, width, height, quality }) {
     "error",
     "-i",
     sourcePath,
-    "-fps_mode",
-    "passthrough",
     "-vf",
-    `scale=${width}:${height}:flags=lanczos`,
+    `fps=${fps},scale=${width}:${height}:flags=lanczos`,
     "-c:v",
     "libwebp",
     "-quality",
     String(quality),
     "-compression_level",
-    "4",
+    "6",
     "-preset",
     "picture",
     "-start_number",
@@ -155,34 +153,39 @@ function main() {
   console.log("  Desktop master:", desktopProbe);
   console.log("  Mobile master :", mobileProbe);
 
+  const TARGET_FPS = 12;
+
   const variantsSpec = [
     {
       name: "desktop",
       sourcePath: desktopMaster,
-      width: Math.min(1920, desktopProbe.width),
-      height: Math.min(1080, desktopProbe.height),
-      quality: 84,
+      width: Math.min(1440, desktopProbe.width),
+      height: Math.min(810, desktopProbe.height),
+      quality: 74,
+      fps: TARGET_FPS,
     },
     {
       name: "tablet",
       sourcePath: desktopMaster,
-      width: Math.min(1280, desktopProbe.width),
-      height: Math.min(720, desktopProbe.height),
-      quality: 80,
+      width: Math.min(960, desktopProbe.width),
+      height: Math.min(540, desktopProbe.height),
+      quality: 74,
+      fps: TARGET_FPS,
     },
     {
       name: "mobile",
       sourcePath: mobileMaster,
-      width: Math.min(720, mobileProbe.width),
-      height: Math.min(1280, mobileProbe.height),
-      quality: 78,
+      width: Math.min(540, mobileProbe.width),
+      height: Math.min(960, mobileProbe.height),
+      quality: 74,
+      fps: TARGET_FPS,
     },
   ];
 
   const variants = {};
   for (const spec of variantsSpec) {
     console.log(
-      `\nExtracting variant "${spec.name}" (${spec.width}x${spec.height}, WebP q=${spec.quality})...`
+      `\nExtracting variant "${spec.name}" (${spec.width}x${spec.height} @ ${spec.fps}fps, WebP q=${spec.quality})...`
     );
     const info = extractVariant(spec);
     variants[spec.name] = info;
@@ -202,10 +205,10 @@ function main() {
   );
 
   const manifest = {
-    version: 1,
+    version: 2,
     generatedAt: new Date().toISOString(),
-    frameCount: desktopProbe.frameCount,
-    fps: desktopProbe.fps,
+    frameCount: variants.desktop.frameCount,
+    fps: TARGET_FPS,
     duration: desktopProbe.duration,
     posters: {
       desktop: "/media/hero-sequence/poster.webp",
