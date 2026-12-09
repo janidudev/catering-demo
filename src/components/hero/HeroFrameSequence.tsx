@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { useFrameSequence } from "@/hooks/useFrameSequence";
 import { getGsap } from "@/lib/gsap";
 
@@ -9,6 +9,11 @@ interface HeroFrameSequenceProps {
   overlayRef: React.RefObject<HTMLElement | null>;
   vignetteRef: React.RefObject<HTMLElement | null>;
   alt: string;
+}
+
+function smoothProgress(progress: number, start: number, end: number) {
+  const t = Math.max(0, Math.min(1, (progress - start) / (end - start)));
+  return t * t * (3 - 2 * t);
 }
 
 /**
@@ -28,6 +33,7 @@ export function HeroFrameSequence({
   alt,
 }: HeroFrameSequenceProps) {
   const { canvasRef, isReady, setProgress } = useFrameSequence();
+  const flagRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const triggerEl = triggerRef.current;
@@ -265,14 +271,30 @@ export function HeroFrameSequence({
     const ctx = gsap.context(() => {
       const overlayEl = overlayRef.current;
       const vignetteEl = vignetteRef.current;
+      const flagEl = flagRef.current;
+      const desktopFlag = window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
+
+      const updateFlag = (progress: number) => {
+        if (!flagEl || !desktopFlag.matches) return;
+
+        // Keep a soft presence through the rewind and clear the opening titles.
+        const fade = smoothProgress(progress, 0.1, 0.48);
+        const reveal = smoothProgress(progress, 0.58, 0.8);
+        const exit = smoothProgress(progress, 0.94, 1);
+        const travel = smoothProgress(progress, 0.1, 1);
+        flagEl.style.opacity = ((0.24 * fade + 0.7 * reveal) * (1 - exit)).toFixed(3);
+        flagEl.style.transform = `translate3d(0, ${(14 - 30 * travel).toFixed(2)}px, 0)`;
+      };
 
       ScrollTrigger.create({
         trigger: triggerEl,
         start: "top top",
         end: "bottom bottom",
         scrub: true,
+        onRefresh: (self) => updateFlag(self.progress),
         onUpdate: (self) => {
           const p = self.progress;
+          updateFlag(p);
 
           // Stage 02 (0% -> 10%): Smoothly fade out hero text, CTAs & readability vignette
           const overlayAlpha = p <= 0 ? 1 : p >= 0.1 ? 0 : 1 - p / 0.1;
@@ -343,6 +365,14 @@ export function HeroFrameSequence({
         aria-label={alt}
         className={`absolute inset-0 h-full w-full transition-opacity duration-200 ${
           isReady ? "opacity-100" : "opacity-0"
+        }`}
+      />
+
+      <div
+        ref={flagRef}
+        aria-hidden="true"
+        className={`pointer-events-none absolute bottom-[11%] left-[4.5%] hidden aspect-[3/4] w-[min(20.5vw,410px,44svh)] bg-[url('/assets/images/hero/sri-lanka-uk-flag-overlay-648.webp')] bg-contain bg-center bg-no-repeat opacity-0 will-change-[opacity,transform] ${
+          isReady ? "motion-safe:min-[1024px]:block" : ""
         }`}
       />
     </div>
